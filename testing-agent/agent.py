@@ -175,12 +175,12 @@ print("🔧 Available tools:")
 print("  • get_fee_for_payment_method - Looks up company fee structure")
 print("  • get_exchange_rate - Gets current exchange rates")
 
-
+async def define_currency_runner():
 # Test the currency agent
-currency_runner = InMemoryRunner(agent=currency_agent)
-_ = await currency_runner.run_debug(
-    "I want to convert 500 US Dollars to Euros using my Platinum Credit Card. How much will I receive?"
-)
+    currency_runner = InMemoryRunner(agent=currency_agent)
+    _ = await currency_runner.run_debug(
+        "I want to convert 500 US Dollars to Euros using my Platinum Credit Card. How much will I receive?"
+    )
 
 
 calculation_agent = LlmAgent(
@@ -236,14 +236,14 @@ print("🔧 Tool types used:")
 print("  • Function Tools (fees, rates)")
 print("  • Agent Tool (calculation specialist)")
 
-# Test the enhanced currency agent
-enhanced_currency_runner = InMemoryRunner(agent=enhanced_currency_agent)
-response = await enhanced_currency_runner.run_debug(
-    "Convert 1,250 USD to INR using a Bank Transfer. Show me the precise calculation."
-)
+async def define_enhanced_currency_runner():
+    # Test the enhanced currency agent
+    enhanced_currency_runner = InMemoryRunner(agent=enhanced_currency_agent)
+    response = await enhanced_currency_runner.run_debug(
+        "Convert 1,250 USD to INR using a Bank Transfer. Show me the precise calculation."
+    )
 
-
-show_python_code_and_result(response)
+    show_python_code_and_result(response)
 
 
 # MCP integration with Everything Server

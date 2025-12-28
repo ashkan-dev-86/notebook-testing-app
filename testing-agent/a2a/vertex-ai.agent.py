@@ -1,4 +1,3 @@
-%%writefile sample_agent/agent.py
 from google.adk.agents import Agent
 import vertexai
 import os
